@@ -1,0 +1,444 @@
+{
+  "data": {
+    "hub_crashes": 2269,
+    "hub_data_through": "2026-09-01",
+    "ro_million_miles_all": 339.098
+  },
+  "sgo": {
+    "files": [
+      "SGO-2021-01_Incident_Reports_ADS_archive_2021-2025.csv",
+      "SGO-2021-01_Incident_Reports_ADS_current.csv"
+    ],
+    "audit": {
+      "raw rows": 4303,
+      "latest version of each report": 3847,
+      "one row per incident": 3467,
+      "operator contains 'waymo'": 2707,
+      "fully driverless (no in-vehicle operator)": 2426,
+      "drop 'Verified Not Engaged' (ADS off, e.g. parked)": 2425
+    },
+    "reconciliation": {
+      "hub_crashes": 2263,
+      "my_driverless_incidents_in_window": 2260,
+      "in_both": 2258,
+      "only_in_hub": 5,
+      "only_mine": 2,
+      "share_of_hub_found": 0.9977905435262925,
+      "injury_flag_agreement": 0.9880425155004429,
+      "injury_hub_yes_mine_no": 23,
+      "injury_mine_yes_hub_no": 4
+    },
+    "operators_with_driverless_incidents": 7,
+    "top_operators": [
+      {
+        "operator": "WAYMO LLC",
+        "driverless_incidents": 2424
+      },
+      {
+        "operator": "CRUISE LLC",
+        "driverless_incidents": 122
+      },
+      {
+        "operator": "ZOOX",
+        "driverless_incidents": 74
+      },
+      {
+        "operator": "TESLA INC",
+        "driverless_incidents": 62
+      },
+      {
+        "operator": "MAY MOBILITY INC",
+        "driverless_incidents": 2
+      },
+      {
+        "operator": "LLC",
+        "driverless_incidents": 1
+      }
+    ]
+  },
+  "glm": {
+    "police_reported": {
+      "cells": 43,
+      "markets": [
+        "Atlanta",
+        "Austin",
+        "Los Angeles",
+        "Phoenix",
+        "SF Bay Area"
+      ],
+      "dispersion": 1.0440804564988129,
+      "lr_tests": {
+        "C(market)": {
+          "lr_stat": 4.413453803602863,
+          "df": 4,
+          "p_value": 0.35293331768939135
+        },
+        "year_c": {
+          "lr_stat": 20.875017062156786,
+          "df": 1,
+          "p_value": 4.902471518080191e-06
+        }
+      },
+      "yearly_rate_ratio": 0.6642330597720125,
+      "rr_low": 0.558174232992118,
+      "rr_high": 0.7904441509759198,
+      "p_value": 4.037803846749059e-06
+    },
+    "any_injury": {
+      "cells": 43,
+      "markets": [
+        "Atlanta",
+        "Austin",
+        "Los Angeles",
+        "Phoenix",
+        "SF Bay Area"
+      ],
+      "dispersion": 0.9243418324822716,
+      "lr_tests": {
+        "C(market)": {
+          "lr_stat": 12.818156380421101,
+          "df": 4,
+          "p_value": 0.01219935546443819
+        },
+        "year_c": {
+          "lr_stat": 4.350778189928093,
+          "df": 1,
+          "p_value": 0.03699203957342169
+        }
+      },
+      "yearly_rate_ratio": 0.7614673900273266,
+      "rr_low": 0.5907494098749217,
+      "rr_high": 0.9815203813708346,
+      "p_value": 0.03538054201692117
+    },
+    "in_transport_1mph_plus": {
+      "cells": 43,
+      "markets": [
+        "Atlanta",
+        "Austin",
+        "Los Angeles",
+        "Phoenix",
+        "SF Bay Area"
+      ],
+      "dispersion": 1.1095146593267835,
+      "lr_tests": {
+        "C(market)": {
+          "lr_stat": 79.22855087763003,
+          "df": 4,
+          "p_value": 2.537566791233675e-16
+        },
+        "year_c": {
+          "lr_stat": 38.33048530270514,
+          "df": 1,
+          "p_value": 5.97223380343854e-10
+        }
+      },
+      "yearly_rate_ratio": 0.7230994394478779,
+      "rr_low": 0.6532284577600553,
+      "rr_high": 0.8004439995201457,
+      "p_value": 4.02431881946571e-10
+    }
+  },
+  "glm_lag_check": [
+    {
+      "data_through": "2026-09-30",
+      "outcome": "police_reported",
+      "yearly_rate_ratio": 0.6642330597720125,
+      "rr_low": 0.558174232992118,
+      "rr_high": 0.7904441509759198,
+      "p_value": 4.037803846749059e-06
+    },
+    {
+      "data_through": "2026-09-30",
+      "outcome": "any_injury",
+      "yearly_rate_ratio": 0.7614673900273266,
+      "rr_low": 0.5907494098749217,
+      "rr_high": 0.9815203813708346,
+      "p_value": 0.03538054201692117
+    },
+    {
+      "data_through": "2026-09-30",
+      "outcome": "in_transport_1mph_plus",
+      "yearly_rate_ratio": 0.7230994394478779,
+      "rr_low": 0.6532284577600553,
+      "rr_high": 0.8004439995201457,
+      "p_value": 4.02431881946571e-10
+    },
+    {
+      "data_through": "2026-06-30",
+      "outcome": "police_reported",
+      "yearly_rate_ratio": 0.7459901522240067,
+      "rr_low": 0.6077534447250077,
+      "rr_high": 0.9156695236289425,
+      "p_value": 0.005070790855657372
+    },
+    {
+      "data_through": "2026-06-30",
+      "outcome": "any_injury",
+      "yearly_rate_ratio": 0.7799835339171202,
+      "rr_low": 0.5750509278491976,
+      "rr_high": 1.05794858110616,
+      "p_value": 0.11009877203544688
+    },
+    {
+      "data_through": "2026-06-30",
+      "outcome": "in_transport_1mph_plus",
+      "yearly_rate_ratio": 0.7310553346171051,
+      "rr_low": 0.6393143011933798,
+      "rr_high": 0.8359611247151963,
+      "p_value": 4.675595050689822e-06
+    },
+    {
+      "data_through": "2026-03-31",
+      "outcome": "police_reported",
+      "yearly_rate_ratio": 0.8580789227142032,
+      "rr_low": 0.6662065406742879,
+      "rr_high": 1.105211961535437,
+      "p_value": 0.23590598913462113
+    },
+    {
+      "data_through": "2026-03-31",
+      "outcome": "any_injury",
+      "yearly_rate_ratio": 0.8053613271857876,
+      "rr_low": 0.5495678185307588,
+      "rr_high": 1.1802126060810296,
+      "p_value": 0.2669248241897577
+    },
+    {
+      "data_through": "2026-03-31",
+      "outcome": "in_transport_1mph_plus",
+      "yearly_rate_ratio": 0.7266264204327376,
+      "rr_low": 0.6153786378163342,
+      "rr_high": 0.8579855107490363,
+      "p_value": 0.00016553909070238622
+    }
+  ],
+  "severity": {
+    "trend_factor": 1.179370083671114,
+    "pd_mean": 6892.238768973993,
+    "bi_mean": 29623.417761651028
+  },
+  "all_crash_basis": {
+    "multiplier": 2.089417483326504,
+    "human_pmm": 12.913450076945356,
+    "av_pmm": 3.8101112570658704
+  },
+  "status": "complete",
+  "headline": {
+    "market": "All",
+    "who": "Robotaxi",
+    "million_miles": 339.0977094445679,
+    "police_reported_pmm": 1.3093571193012745,
+    "injury_pmm": 0.6340355420039956,
+    "pd_per_mile": 0.004512200950040174,
+    "bi_per_mile": 0.0093911498682596,
+    "total_per_mile": 0.013903350818299774,
+    "cents_per_mile": 1.3903350818299773,
+    "cents_low": 1.2360048733942812,
+    "cents_high": 1.5502401035351658,
+    "pct_of_human": 0.1727665259361391,
+    "pct_low": 0.15348271347188372,
+    "pct_high": 0.19233013588581094,
+    "prob_cheaper_than_human": 1.0,
+    "human_cents_per_mile": 8.047479535149632,
+    "human_police_reported_pmm": 6.180406826301755,
+    "human_injury_pmm": 3.995242956737343
+  },
+  "by_market": [
+    {
+      "market": "All",
+      "million_miles": 339.0977094445679,
+      "cents_per_mile": 1.3903350818299773,
+      "pct_of_human": 0.1727665259361391,
+      "pct_low": 0.15348271347188372,
+      "pct_high": 0.19233013588581094
+    },
+    {
+      "market": "Phoenix",
+      "million_miles": 102.12562618414577,
+      "cents_per_mile": 1.340965299814641,
+      "pct_of_human": 0.2741125471145953,
+      "pct_low": 0.22021072510351136,
+      "pct_high": 0.3317187239770068
+    },
+    {
+      "market": "SF Bay Area",
+      "million_miles": 99.10481242197646,
+      "cents_per_mile": 1.3452948457957075,
+      "pct_of_human": 0.10434167383773546,
+      "pct_low": 0.08317045798371958,
+      "pct_high": 0.12773317657618355
+    },
+    {
+      "market": "Los Angeles",
+      "million_miles": 82.4606656126876,
+      "cents_per_mile": 1.625111945842035,
+      "pct_of_human": 0.35045302936028944,
+      "pct_low": 0.27505338579439853,
+      "pct_high": 0.43249461133668043
+    },
+    {
+      "market": "Austin",
+      "million_miles": 26.91129775425009,
+      "cents_per_mile": 1.129099272253436,
+      "pct_of_human": 0.1431196118893582,
+      "pct_low": 0.08252581740674414,
+      "pct_high": 0.20903644099671903
+    },
+    {
+      "market": "Atlanta",
+      "million_miles": 12.012636567873635,
+      "cents_per_mile": 1.9013733138749545,
+      "pct_of_human": 0.11835275809955047,
+      "pct_low": 0.05984370445705494,
+      "pct_high": 0.18413049864895426
+    },
+    {
+      "market": "Miami",
+      "million_miles": 4.017136285848087,
+      "cents_per_mile": 1.2265678637610153,
+      "pct_of_human": 0.08736427039277904,
+      "pct_low": 0.03048116807859552,
+      "pct_high": 0.17065313406893026
+    },
+    {
+      "market": "Dallas",
+      "million_miles": 3.5507614807059786,
+      "cents_per_mile": 1.1254424193868022,
+      "pct_of_human": 0.15513267131047628,
+      "pct_low": 0.0,
+      "pct_high": 0.3696205229586367
+    },
+    {
+      "market": "Houston",
+      "million_miles": 1.9568100528191148,
+      "cents_per_mile": 0.17610903927656546,
+      "pct_of_human": 0.019176812231848125,
+      "pct_low": 0.0,
+      "pct_high": 0.057642322646147014
+    },
+    {
+      "market": "San Antonio",
+      "million_miles": 1.237,
+      "cents_per_mile": 0.0,
+      "pct_of_human": 0.0,
+      "pct_low": 0.0,
+      "pct_high": 0.0
+    },
+    {
+      "market": "Nashville",
+      "million_miles": 2.3960405088418173,
+      "cents_per_mile": 0.9058255722183354,
+      "pct_of_human": 0.07040849340333638,
+      "pct_low": 0.0,
+      "pct_high": 0.21099970485014485
+    },
+    {
+      "market": "Orlando",
+      "million_miles": 3.3245054789872466,
+      "cents_per_mile": 0.7565055071573543,
+      "pct_of_human": 0.11992018003623311,
+      "pct_low": 0.0,
+      "pct_high": 0.3281889436062489
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "Base",
+      "robotaxi_per_mile": 0.013903350818299774,
+      "human_per_mile": 0.08047479535149632,
+      "robotaxi_pct_of_human": 0.1727665259361391,
+      "note": "crash involvement rates, same claim costs and fault share as humans"
+    },
+    {
+      "scenario": "Sensor repairs cost 2x",
+      "robotaxi_per_mile": 0.01841555176833995,
+      "human_per_mile": 0.08047479535149632,
+      "robotaxi_pct_of_human": 0.22883626715550928,
+      "note": "property damage severity doubled for robotaxi crashes"
+    },
+    {
+      "scenario": "Injury claims become product liability (BI x2)",
+      "robotaxi_per_mile": 0.023294500686559375,
+      "human_per_mile": 0.08047479535149632,
+      "robotaxi_pct_of_human": 0.289463310652908,
+      "note": "larger awards against a manufacturer defendant"
+    },
+    {
+      "scenario": "Both stresses",
+      "robotaxi_per_mile": 0.027806701636599547,
+      "human_per_mile": 0.08047479535149632,
+      "robotaxi_pct_of_human": 0.3455330518722782,
+      "note": ""
+    },
+    {
+      "scenario": "PD on all crashes, incl. unreported",
+      "robotaxi_per_mile": 0.02252124812828641,
+      "human_per_mile": 0.10367766621412858,
+      "robotaxi_pct_of_human": 0.21722371799701398,
+      "note": "human police-reported rate scaled to all crashes; robotaxi in-transport crashes at 1 mph+"
+    },
+    {
+      "scenario": "Claims-based: Swiss Re 2026 claim reductions",
+      "robotaxi_per_mile": 0.0041822664733938385,
+      "human_per_mile": 0.08047479535149632,
+      "robotaxi_pct_of_human": 0.05196989262447469,
+      "note": "observed liability claims, which reflect who was at fault"
+    }
+  ],
+  "tail": [
+    {
+      "who": "Robotaxi",
+      "fleet_miles": 100000000,
+      "mean": 1397585.3448399254,
+      "sd": 456693.47477606544,
+      "var_99": 2947578.556050569,
+      "tvar_99": 3632872.2549848026,
+      "mean_per_mile": 0.013975853448399253,
+      "var_99_per_mile": 0.029475785560505688
+    },
+    {
+      "who": "Human benchmark",
+      "fleet_miles": 100000000,
+      "mean": 8041114.764406157,
+      "sd": 1138314.9068999784,
+      "var_99": 11438153.17326499,
+      "tvar_99": 12630759.742748909,
+      "mean_per_mile": 0.08041114764406157,
+      "var_99_per_mile": 0.1143815317326499
+    }
+  ],
+  "credibility_all": [
+    {
+      "market": "All",
+      "basis": "police-reported crashes",
+      "standard": 1082.0,
+      "claims": 444,
+      "million_miles": 339.0977094445679,
+      "z": 0.6405866073207768,
+      "million_miles_needed": 826.3597333761767,
+      "additional_million_miles": 487.2620239316088
+    },
+    {
+      "market": "All",
+      "basis": "injury crashes",
+      "standard": 1082.0,
+      "claims": 215,
+      "million_miles": 339.0977094445679,
+      "z": 0.4457646237816064,
+      "million_miles_needed": 1706.528937762895,
+      "additional_million_miles": 1367.4312283183272
+    },
+    {
+      "market": "All",
+      "basis": "injury crashes, pure-premium standard",
+      "standard": 7844.5,
+      "claims": 215,
+      "million_miles": 339.0977094445679,
+      "z": 0.1655528251209834,
+      "million_miles_needed": 12372.33479878099,
+      "additional_million_miles": 12033.237089336422
+    }
+  ],
+  "full_credibility_pure_premium": 7844.5
+}

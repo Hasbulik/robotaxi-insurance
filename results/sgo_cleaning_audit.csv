@@ -1,0 +1,7 @@
+step,rows
+raw rows,4303
+latest version of each report,3847
+one row per incident,3467
+operator contains 'waymo',2707
+fully driverless (no in-vehicle operator),2426
+"drop 'Verified Not Engaged' (ADS off, e.g. parked)",2425

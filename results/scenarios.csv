@@ -1,0 +1,7 @@
+scenario,robotaxi_per_mile,human_per_mile,robotaxi_pct_of_human,note
+Base,0.013903350818299774,0.08047479535149632,0.1727665259361391,"crash involvement rates, same claim costs and fault share as humans"
+Sensor repairs cost 2x,0.01841555176833995,0.08047479535149632,0.22883626715550928,property damage severity doubled for robotaxi crashes
+Injury claims become product liability (BI x2),0.023294500686559375,0.08047479535149632,0.289463310652908,larger awards against a manufacturer defendant
+Both stresses,0.027806701636599547,0.08047479535149632,0.3455330518722782,
+"PD on all crashes, incl. unreported",0.02252124812828641,0.10367766621412858,0.21722371799701398,human police-reported rate scaled to all crashes; robotaxi in-transport crashes at 1 mph+
+Claims-based: Swiss Re 2026 claim reductions,0.0041822664733938385,0.08047479535149632,0.05196989262447469,"observed liability claims, which reflect who was at fault"

@@ -1,0 +1,21 @@
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                crashes   No. Observations:                   43
+Model:                            GLM   Df Residuals:                       37
+Model Family:                 Poisson   Df Model:                            5
+Link Function:                    Log   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -121.60
+Date:                Mon, 21 Dec 2026   Deviance:                       42.750
+Time:                        09:42:21   Pearson chi2:                     41.1
+No. Iterations:                     6   Pseudo R-squ. (CS):             0.9123
+Covariance Type:            nonrobust                                         
+============================================================================================
+                               coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+Intercept                    1.5538      0.149     10.457      0.000       1.263       1.845
+C(market)[T.Austin]          0.1101      0.172      0.641      0.522      -0.227       0.447
+C(market)[T.Los Angeles]    -0.1595      0.158     -1.012      0.312      -0.468       0.149
+C(market)[T.Phoenix]        -0.5793      0.163     -3.562      0.000      -0.898      -0.261
+C(market)[T.SF Bay Area]     0.0966      0.154      0.626      0.531      -0.206       0.399
+year_c                      -0.3242      0.052     -6.253      0.000      -0.426      -0.223
+============================================================================================

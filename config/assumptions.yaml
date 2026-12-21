@@ -1,0 +1,164 @@
+# Every assumption the analysis uses, in one place.
+# Each entry says where the number came from. Anything marked VERIFY must be
+# checked against the original source before the results are published.
+
+study:
+  # Pricing date: severities are trended to this date.
+  pricing_date: "2027-07-01"
+  # Only incidents inside the exposure window are counted (set from the hub release).
+  start_date: null   # e.g. "2020-01-01"; null = earliest date in the mileage file
+  end_date: null     # null = latest date in the mileage file
+
+severity:
+  # Average liability claim costs for US personal auto.
+  # Source: Verisk, "2024 Personal Auto Executive Insights" (Sep 2024),
+  # rolling four quarters Q2 2023 to Q1 2024. VERIFY against the PDF.
+  base_period_midpoint: "2023-10-01"
+  annual_trend: 0.045   # IRC (Jul 2023): BI and PD severity both grew > 4.5% a year. ASSUMPTION.
+  property_damage:
+    mean: 5844
+    cv: 1.0             # coefficient of variation of a single claim. ASSUMPTION.
+  bodily_injury:
+    mean: 25118
+    cv: 2.5             # BI claims are heavily skewed. ASSUMPTION.
+
+claims_per_crash:
+  # How many liability claims each crash produces. ASSUMPTION.
+  pd_claims_per_crash: 1.0      # every crash damages at least one other party's property
+  bi_claims_per_injury_crash: 1.0
+
+liability:
+  # Share of crash cost that falls on the vehicle's insurer (it is at fault).
+  # The data say who was involved, not who was at fault. ASSUMPTION.
+  at_fault_share_human: 0.5
+  at_fault_share_av: 0.5
+
+credibility:
+  full_credibility_claims: 1082   # p = 90%, k = 5%: (1.645 / 0.05)^2
+  p: 0.90
+  k: 0.05
+  # Gamma-Poisson prior: human benchmark rate, worth this many million miles of data.
+  prior_weight_million_miles: 5.0
+
+simulation:
+  n_boot: 10000
+  seed: 20261221
+  fleet_miles_per_year: 100000000   # hypothetical fleet for the tail simulation
+
+scenarios:
+  sensor_repair_multiplier: 2.0     # robotaxi PD claims cost twice as much
+  product_liability_bi_multiplier: 2.0  # BI awards larger when the defendant is a manufacturer. ASSUMPTION.
+  # Swiss Re (Dec 2026), 220.7M Waymo miles vs human drivers in the same ZIP codes:
+  # 93.7% fewer property damage liability claims, 95.2% fewer bodily injury claims.
+  # VERIFY against the Swiss Re paper before publishing.
+  swiss_re_claim_reduction_pd: 0.937
+  swiss_re_claim_reduction_bi: 0.952
+
+# Waymo hub location names -> short market names used in this project.
+hub_markets:
+  "All Locations (mileage blended)": All
+  Maricopa: Phoenix
+  "San Francisco Bay Area": SF Bay Area
+  "Los Angeles": Los Angeles
+  Travis: Austin
+  "Atlanta Area": Atlanta
+  "Miami-Dade": Miami
+  Dallas: Dallas
+  Harris: Houston
+  Bexar: San Antonio
+  Davidson: Nashville
+  Orange: Orlando
+# Markets shown in the main chart (enough miles to say something).
+main_markets: [All, Phoenix, SF Bay Area, Los Angeles, Austin, Atlanta]
+
+# Counties in each market (CSV2 crashes carry state + county).
+market_counties:
+  Phoenix: [Maricopa]
+  SF Bay Area: [San Francisco, San Mateo, Santa Clara]
+  Los Angeles: [Los Angeles]
+  Austin: [Travis]
+  Atlanta: [Fulton, DeKalb, Clayton]
+  Miami: [Miami-Dade]
+  Dallas: [Dallas]
+  Houston: [Harris]
+  San Antonio: [Bexar]
+  Nashville: [Davidson]
+  Orlando: [Orange]
+
+# Mileage history: the depot names used in hub releases before December 2025.
+csv1_history_names:
+  PHOENIX: Phoenix
+  SAN_FRANCISCO: SF Bay Area
+  LOS_ANGELES: Los Angeles
+  AUSTIN: Austin
+  ATLANTA: Atlanta
+
+# Map NHTSA city/state to markets, for reconciling my own SGO cleaning with Waymo's list.
+# Cities not listed get no market (reported in results/sgo_unmatched_cities.csv).
+markets:
+  state_default:
+    AZ: Phoenix
+    GA: Atlanta
+  city_overrides:
+    CA:
+      LOS ANGELES: Los Angeles
+      SANTA MONICA: Los Angeles
+      WEST HOLLYWOOD: Los Angeles
+      BEVERLY HILLS: Los Angeles
+      CULVER CITY: Los Angeles
+      INGLEWOOD: Los Angeles
+      MARINA DEL REY: Los Angeles
+      VENICE: Los Angeles
+      HOLLYWOOD: Los Angeles
+      EL SEGUNDO: Los Angeles
+      BURBANK: Los Angeles
+      PASADENA: Los Angeles
+      GLENDALE: Los Angeles
+      LONG BEACH: Los Angeles
+      SHERMAN OAKS: Los Angeles
+      STUDIO CITY: Los Angeles
+      VAN NUYS: Los Angeles
+      NORTH HOLLYWOOD: Los Angeles
+      ENCINO: Los Angeles
+      TARZANA: Los Angeles
+      WOODLAND HILLS: Los Angeles
+      SOUTH PASADENA: Los Angeles
+      WEST LOS ANGELES: Los Angeles
+      SAN FRANCISCO: SF Bay Area
+      DALY CITY: SF Bay Area
+      SOUTH SAN FRANCISCO: SF Bay Area
+      SAN BRUNO: SF Bay Area
+      SAN MATEO: SF Bay Area
+      SAN CARLOS: SF Bay Area
+      REDWOOD CITY: SF Bay Area
+      PALO ALTO: SF Bay Area
+      MOUNTAIN VIEW: SF Bay Area
+      SUNNYVALE: SF Bay Area
+      SAN JOSE: SF Bay Area
+      MILLBRAE: SF Bay Area
+      BURLINGAME: SF Bay Area
+      BELMONT: SF Bay Area
+      MENLO PARK: SF Bay Area
+      LOS ALTOS: SF Bay Area
+      BRISBANE: SF Bay Area
+      COLMA: SF Bay Area
+      PACIFICA: SF Bay Area
+      SANTA CLARA: SF Bay Area
+      FOSTER CITY: SF Bay Area
+      ATHERTON: SF Bay Area
+      EAST PALO ALTO: SF Bay Area
+      CUPERTINO: SF Bay Area
+      HILLSBOROUGH: SF Bay Area
+      LOS ALTOS HILLS: SF Bay Area
+    TX:
+      AUSTIN: Austin
+      DALLAS: Dallas
+      HOUSTON: Houston
+      SAN ANTONIO: San Antonio
+    FL:
+      MIAMI: Miami
+      MIAMI BEACH: Miami
+      CORAL GABLES: Miami
+      ORLANDO: Orlando
+    TN:
+      NASHVILLE: Nashville

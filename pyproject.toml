@@ -1,0 +1,27 @@
+[project]
+name = "robotaxi-insurance"
+version = "0.1.0"
+description = "Pricing robotaxi liability insurance from NHTSA and Waymo crash data"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pdfplumber>=0.11.11",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.5",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+]
