@@ -30,12 +30,27 @@ Page: https://waymo.com/safety/impact/ (download section). Files are hosted on
 
 ## Assumptions taken from published figures (not data)
 
-All are in `config/assumptions.yaml`. Check each one against its source before you publish.
+All are in `config/assumptions.yaml`. Each was checked against its original source on 2026-12-21.
 
-- Verisk, *2024 Personal Auto Executive Insights* (Sep 2024): bodily injury severity $25,118 and
-  property damage severity $5,844, rolling four quarters Q2 2023 to Q1 2024.
-- Insurance Research Council (Jul 2023): BI and PD claim severity grew more than 4.5% a year after 2020.
-- Swiss Re and Waymo (Dec 2026), 220.7M rider-only miles: 93.7% fewer property damage and 95.2%
-  fewer bodily injury liability claims than human drivers in the same ZIP codes.
+- **Verisk**, *2024 Executive Insights: Personal Auto*, 1st edition (Sep 2024), page 6, "Coverage
+  Analysis":
+  - Liability bodily injury severity: $21,918 for the five years Q2 2019 to Q1 2024, $23,567 for
+    Q2 2022 to Q1 2023, and **$25,118 for Q2 2023 to Q1 2024**.
+  - Liability property damage severity: $4,694, $5,279 and **$5,844** for the same three periods.
+  - The last four quarters are preliminary, and liability losses include allocated loss adjustment
+    expense (ALAE).
+  - https://core.verisk.com/-/media/Executive-Insights/Personal_Auto/2024_PA_Exec_Insights_1st_ed-20240926.pdf
+- **Insurance Research Council**, news release of 18 July 2023 on *Trends in Personal Auto Insurance
+  Claims 2002–2022*: "both physical damage (PD) and bodily injury (BI) claims growing more than 4½
+  percent annualized" over the **2002 to 2022** study period.
+  - This is a long-run average. Verisk's latest year-on-year change was faster (BI +6.6%, PD +10.7%).
+  - https://insurance-research.org/sites/default/files/2025-03/IRC%20News%20Release%20Trends%20in%20Personal%20Auto%20Insurance%20July%2018.pdf
+- **Swiss Re**, *220 million autonomous miles: What insurance claims data shows about Waymo's safety*
+  (10 Dec 2026):
+  - 220.7M fully autonomous miles, 1 Jan 2019 to 31 Mar 2026, in Atlanta, Austin, Los Angeles,
+    Phoenix and the SF Bay Area.
+  - **93.7% (15.9x) fewer property damage** and **95.2% (20.8x) fewer bodily injury** liability claims
+    than the overall human driving population in the same ZIP codes.
+  - https://www.swissre.com/reinsurance/insights/waymo-safety.html and https://waymo.com/blog/2026/12/swissre220milestudy/
 - IIHS (2026), quoted in the project plan: Waymo 1.28 police-reportable crashes per million miles
   vs 4.06 for human drivers. Not used in the model; Waymo's own location-matched benchmark is used instead.

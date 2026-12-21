@@ -72,7 +72,7 @@ uv run pytest
 5. **Severity** ([`src/robotaxi/severity.py`](src/robotaxi/severity.py)). No public data give dollar
    amounts per robotaxi claim, so these are **assumptions**: Verisk's US personal auto average
    severities (bodily injury $25,118, property damage $5,844, year to Q1 2024), trended at 4.5% a
-   year to a mid-2027 pricing date ($29,623 and $6,892), each fitted as a lognormal with an assumed
+   year (the Insurance Research Council's 2002 to 2022 average) to a mid-2027 pricing date ($29,623 and $6,892), each fitted as a lognormal with an assumed
    coefficient of variation (2.5 for BI, 1.0 for PD).
 6. **Loss cost per mile** = at-fault share × (police-reported crash rate × PD severity + injury
    crash rate × BI severity). Both drivers get the same 50% at-fault share in the base case,
@@ -129,7 +129,7 @@ uv run pytest
 ## Repository
 
 ```
-config/assumptions.yaml   every assumption, with its source and a VERIFY flag where needed
+config/assumptions.yaml   every assumption, with its source (checked 2026-12-21)
 data/SOURCES.md           where each file came from and when it was pulled
 src/robotaxi/             sgo.py, waymo_hub.py, frequency.py, severity.py, losscost.py, credibility.py, plots.py
 src/run_pipeline.py       runs steps 1 to 9; writes results/ and figures/

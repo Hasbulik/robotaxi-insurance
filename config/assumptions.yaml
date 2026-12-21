@@ -1,6 +1,6 @@
 # Every assumption the analysis uses, in one place.
-# Each entry says where the number came from. Anything marked VERIFY must be
-# checked against the original source before the results are published.
+# Each entry says where the number came from. The published figures were checked
+# against their original sources on 2026-12-21 (see data/SOURCES.md).
 
 study:
   # Pricing date: severities are trended to this date.
@@ -11,10 +11,14 @@ study:
 
 severity:
   # Average liability claim costs for US personal auto.
-  # Source: Verisk, "2024 Personal Auto Executive Insights" (Sep 2024),
-  # rolling four quarters Q2 2023 to Q1 2024. VERIFY against the PDF.
+  # Source: Verisk, "2024 Personal Auto Executive Insights", 1st edition (Sep 2024),
+  # page 6 "Coverage Analysis", column Q2 2023 - Q1 2024 (preliminary). Includes ALAE.
+  # Verified 2026-12-21.
   base_period_midpoint: "2023-10-01"
-  annual_trend: 0.045   # IRC (Jul 2023): BI and PD severity both grew > 4.5% a year. ASSUMPTION.
+  # IRC news release (18 Jul 2023), "Trends in Personal Auto Insurance Claims 2002-2022":
+  # PD and BI claim severity both grew "more than 4 1/2 percent annualized" over 2002-2022.
+  # A long-run average; Verisk's latest year was faster (BI +6.6%, PD +10.7%). Verified 2026-12-21.
+  annual_trend: 0.045
   property_damage:
     mean: 5844
     cv: 1.0             # coefficient of variation of a single claim. ASSUMPTION.
@@ -50,7 +54,8 @@ scenarios:
   product_liability_bi_multiplier: 2.0  # BI awards larger when the defendant is a manufacturer. ASSUMPTION.
   # Swiss Re (Dec 2026), 220.7M Waymo miles vs human drivers in the same ZIP codes:
   # 93.7% fewer property damage liability claims, 95.2% fewer bodily injury claims.
-  # VERIFY against the Swiss Re paper before publishing.
+  # Miles from 1 Jan 2019 to 31 Mar 2026 in Atlanta, Austin, LA, Phoenix and the SF Bay Area.
+  # Verified 2026-12-21 on Swiss Re's study page and Waymo's blog (10 Dec 2026).
   swiss_re_claim_reduction_pd: 0.937
   swiss_re_claim_reduction_bi: 0.952
 
